@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Login - BikeRental</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-5">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white text-center">
+                            <h4 class="mb-0">
+                                <i class="fas fa-sign-in-alt"></i> Welcome Back
+                            </h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <!-- Login Form -->
+                            <form method="post" th:action="@{/auth/login}" id="loginForm">
+                                <!-- Email/Phone Field -->
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email or Phone</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-user"></i>
+                                        </span>
+                                        <input type="text" 
+                                               class="form-control" 
+                                               id="email" 
+                                               name="email" 
+                                               placeholder="Enter your email or phone number"
+                                               required>
+                                    </div>
+                                </div>
+
+                                <!-- Password Field -->
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fas fa-lock"></i>
+                                        </span>
+                                        <input type="password" 
+                                               class="form-control" 
+                                               id="password" 
+                                               name="password" 
+                                               placeholder="Enter your password"
+                                               required>
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Remember Me & Forgot Password -->
+                                <div class="row mb-3">
+                                    <div class="col-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="remember" name="remember">
+                                            <label class="form-check-label" for="remember">
+                                                Remember me
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <a href="/auth/forgot-password" th:href="@{/auth/forgot-password}" class="text-decoration-none">
+                                            Forgot Password?
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Login Button -->
+                                <div class="d-grid mb-3">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-sign-in-alt"></i> Sign In
+                                    </button>
+                                </div>
+
+                                <!-- Error Messages -->
+                                <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    Invalid credentials. Please try again.
+                                </div>
+
+                                <div th:if="${param.logout}" class="alert alert-success" role="alert">
+                                    <i class="fas fa-check-circle"></i>
+                                    You have been logged out successfully.
+                                </div>
+
+                                <div th:if="${param.unauthorized}" class="alert alert-warning" role="alert">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    Please log in to access this page.
+                                </div>
+                            </form>
+
+                            <!-- Divider -->
+                            <div class="text-center mb-3">
+                                <span class="text-muted">or</span>
+                            </div>
+
+                            <!-- Social Login Buttons (Optional) -->
+                            <div class="d-grid gap-2 mb-3">
+                                <button type="button" class="btn btn-outline-danger disabled">
+                                    <i class="fab fa-google"></i> Continue with Google
+                                </button>
+                                <button type="button" class="btn btn-outline-primary disabled">
+                                    <i class="fab fa-facebook"></i> Continue with Facebook
+                                </button>
+                            </div>
+
+                            <!-- Sign Up Link -->
+                            <div class="text-center">
+                                <p class="mb-0">
+                                    Don't have an account? 
+                                    <a href="/auth/register" th:href="@{/auth/register}" class="text-decoration-none fw-bold">
+                                        Sign up here
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="text-center mt-4">
+                        <p class="text-muted">
+                            <i class="fas fa-shield-alt"></i>
+                            Your information is secure and protected
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Accounts Info -->
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card border-info">
+                        <div class="card-header bg-info text-white">
+                            <h6 class="mb-0"><i class="fas fa-info-circle"></i> Demo Accounts</h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-2">Use these demo accounts to explore the application:</p>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <strong>Admin Account:</strong><br>
+                                    Email: admin@bikerental.com<br>
+                                    Password: password
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>User Account:</strong><br>
+                                    Email: user@example.com<br>
+                                    Password: password
+                                </div>
+                            </div>
+                            <div class="row mt-2">
+                                <div class="col-md-6">
+                                    <strong>Fleet Manager:</strong><br>
+                                    Email: fleet@bikerental.com<br>
+                                    Password: password
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Unverified User:</strong><br>
+                                    Email: unverified@example.com<br>
+                                    Password: password
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional JavaScript -->
+    <th:block th:fragment="additional-js">
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Toggle password visibility
+                const togglePassword = document.getElementById('togglePassword');
+                const passwordField = document.getElementById('password');
+                
+                togglePassword.addEventListener('click', function() {
+                    const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordField.setAttribute('type', type);
+                    
+                    const icon = this.querySelector('i');
+                    icon.classList.toggle('fa-eye');
+                    icon.classList.toggle('fa-eye-slash');
+                });
+
+                // Quick login buttons for demo accounts
+                function createQuickLoginButton(email, role) {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'btn btn-outline-secondary btn-sm me-2 mb-1';
+                    button.innerHTML = `<i class="fas fa-user"></i> ${role}`;
+                    button.onclick = function() {
+                        document.getElementById('email').value = email;
+                        document.getElementById('password').value = 'password';
+                    };
+                    return button;
+                }
+
+                // Add quick login buttons
+                const quickLoginContainer = document.createElement('div');
+                quickLoginContainer.className = 'text-center mb-3';
+                quickLoginContainer.innerHTML = '<small class="text-muted">Quick login:</small><br>';
+                
+                quickLoginContainer.appendChild(createQuickLoginButton('admin@bikerental.com', 'Admin'));
+                quickLoginContainer.appendChild(createQuickLoginButton('user@example.com', 'User'));
+                quickLoginContainer.appendChild(createQuickLoginButton('fleet@bikerental.com', 'Fleet'));
+                
+                // Insert after the divider
+                const divider = document.querySelector('.text-center .text-muted');
+                divider.parentNode.insertBefore(quickLoginContainer, divider.nextSibling);
+            });
+        </script>
+    </th:block>
+</body>
+</html>
