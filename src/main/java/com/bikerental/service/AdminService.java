@@ -1,6 +1,7 @@
 package com.bikerental.service;
 
 import com.bikerental.model.User;
+import com.bikerental.model.enums.BikeStatus;
 import com.bikerental.model.enums.Role;
 import com.bikerental.model.enums.VerificationStatus;
 import com.bikerental.repository.BikeRepository;
@@ -11,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -94,7 +96,7 @@ public class AdminService {
         details.put("bookingCount", bookingRepository.countByUserId(userId));
         details.put("totalSpent", paymentRepository.getTotalAmountByUserId(userId));
         details.put("activeBookings", bookingRepository.findActiveBookingsByUser(userId));
-        details.put("recentBookings", bookingRepository.findRecentBookingsByUser(userId, 10));
+        details.put("recentBookings", bookingRepository.findRecentBookingsByUser(userId, PageRequest.of(0, 10)));
 
         return details;
     }
@@ -106,7 +108,7 @@ public class AdminService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found: " + userId));
 
-        user.setActive(active);
+        user.setIsActive(active);
         userRepository.save(user);
 
         // Log the action
@@ -191,7 +193,7 @@ public class AdminService {
         analytics.put("revenueByPaymentType", paymentRepository.getRevenueByPaymentType(startDate));
         
         // Top earning bikes
-        analytics.put("topEarningBikes", bookingRepository.getTopEarningBikes(startDate, 10));
+        analytics.put("topEarningBikes", bookingRepository.getTopEarningBikes(startDate, PageRequest.of(0, 10)));
 
         return analytics;
     }
@@ -208,8 +210,8 @@ public class AdminService {
         // Utilization stats
         long totalBikes = bikeRepository.count();
         long activeBikes = bikeRepository.countByStatusIn(List.of("RENTED", "RESERVED"));
-        long availableBikes = bikeRepository.countByStatus("AVAILABLE");
-        long maintenanceBikes = bikeRepository.countByStatus("MAINTENANCE");
+        long availableBikes = bikeRepository.countByStatus(BikeStatus.AVAILABLE);
+        long maintenanceBikes = bikeRepository.countByStatus(BikeStatus.MAINTENANCE);
 
         analytics.put("totalBikes", totalBikes);
         analytics.put("activeBikes", activeBikes);
@@ -218,7 +220,7 @@ public class AdminService {
         analytics.put("utilizationRate", totalBikes > 0 ? (double) activeBikes / totalBikes * 100 : 0);
 
         // Most popular bikes
-        analytics.put("mostPopularBikes", bookingRepository.getMostPopularBikes(startDate, 10));
+        analytics.put("mostPopularBikes", bookingRepository.getMostPopularBikes(startDate, PageRequest.of(0, 10)));
         
         // Bike type distribution
         analytics.put("bikeTypeDistribution", bikeRepository.getBikeTypeDistribution());
@@ -272,10 +274,10 @@ public class AdminService {
     public Map<String, Object> getRecentActivity(int limit) {
         Map<String, Object> activity = new HashMap<>();
         
-        activity.put("recentUsers", userRepository.findRecentUsers(limit));
-        activity.put("recentBookings", bookingRepository.findRecentBookings(limit));
-        activity.put("recentPayments", paymentRepository.findRecentPayments(limit));
-        activity.put("pendingVerifications", userRepository.findPendingVerifications(limit));
+        activity.put("recentUsers", userRepository.findRecentUsers(PageRequest.of(0, limit)));
+        activity.put("recentBookings", bookingRepository.findRecentBookings(PageRequest.of(0, limit)));
+        activity.put("recentPayments", paymentRepository.findRecentPayments(PageRequest.of(0, limit)));
+        activity.put("pendingVerifications", userRepository.findPendingVerifications(PageRequest.of(0, limit)));
 
         return activity;
     }

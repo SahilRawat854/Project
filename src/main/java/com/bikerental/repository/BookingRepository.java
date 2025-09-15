@@ -29,6 +29,11 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     Page<Booking> findByUserId(Long userId, Pageable pageable);
 
     /**
+     * Count bookings by user
+     */
+    long countByUserId(Long userId);
+
+    /**
      * Find bookings by bike
      */
     Page<Booking> findByBikeId(Long bikeId, Pageable pageable);

@@ -2,6 +2,7 @@ package com.bikerental.service;
 
 import com.bikerental.model.Booking;
 import com.bikerental.model.Reward;
+import com.bikerental.model.RewardStatistics;
 import com.bikerental.model.User;
 import com.bikerental.model.enums.RewardStatus;
 import com.bikerental.model.enums.RewardType;
@@ -43,15 +44,16 @@ public class RewardService {
         User user = booking.getUser();
         
         // Calculate points based on booking amount (1 point per $1)
-        BigDecimal points = booking.getTotalAmount();
+        Integer points = booking.getTotalAmount().intValue();
         
         Reward reward = new Reward();
         reward.setUser(user);
         reward.setPoints(points);
-        reward.setRewardType(RewardType.POINTS);
-        reward.setRewardStatus(RewardStatus.ACTIVE);
+        reward.setType(RewardType.LOYALTY_POINTS);
+        reward.setStatus(RewardStatus.ACTIVE);
         reward.setReason("Booking completion reward");
-        reward.setBookingId(booking.getId());
+        reward.setReferenceId(booking.getId().toString());
+        reward.setReferenceType("booking");
 
         rewardRepository.save(reward);
         logger.info("Awarded {} points to user {} for booking {}", points, user.getId(), booking.getId());
@@ -69,9 +71,9 @@ public class RewardService {
 
         Reward reward = new Reward();
         reward.setUser(user);
-        reward.setPoints(bonusPoints);
-        reward.setRewardType(RewardType.POINTS);
-        reward.setRewardStatus(RewardStatus.ACTIVE);
+        reward.setPoints(bonusPoints.intValue());
+        reward.setType(RewardType.LOYALTY_POINTS);
+        reward.setStatus(RewardStatus.ACTIVE);
         reward.setReason(reason);
 
         rewardRepository.save(reward);
@@ -90,11 +92,11 @@ public class RewardService {
 
         Reward reward = new Reward();
         reward.setUser(user);
-        reward.setRewardType(RewardType.DISCOUNT_CODE);
-        reward.setRewardStatus(RewardStatus.ACTIVE);
-        reward.setDiscountCode(discountCode);
+        reward.setType(RewardType.DISCOUNT);
+        reward.setStatus(RewardStatus.ACTIVE);
+        reward.setCouponCode(discountCode);
         reward.setDiscountAmount(discountAmount);
-        reward.setExpiryDate(expiryDate);
+        reward.setExpiresAt(expiryDate);
         reward.setReason(reason);
 
         rewardRepository.save(reward);
@@ -119,18 +121,18 @@ public class RewardService {
         // Deduct points by creating a negative reward
         Reward deduction = new Reward();
         deduction.setUser(user);
-        deduction.setPoints(pointsToRedeem.negate());
-        deduction.setRewardType(RewardType.POINTS);
-        deduction.setRewardStatus(RewardStatus.REDEEMED);
+        deduction.setPoints(pointsToRedeem.negate().intValue());
+        deduction.setType(RewardType.LOYALTY_POINTS);
+        deduction.setStatus(RewardStatus.USED);
         deduction.setReason("Points redeemed for credit");
 
         // Create credit reward (1 point = $0.01)
         BigDecimal creditAmount = pointsToRedeem.multiply(new BigDecimal("0.01"));
         Reward credit = new Reward();
         credit.setUser(user);
-        credit.setCreditAmount(creditAmount);
-        credit.setRewardType(RewardType.CREDIT);
-        credit.setRewardStatus(RewardStatus.ACTIVE);
+        credit.setCashValue(creditAmount);
+        credit.setType(RewardType.CASHBACK);
+        credit.setStatus(RewardStatus.ACTIVE);
         credit.setReason("Credit from points redemption");
 
         rewardRepository.save(deduction);
@@ -145,16 +147,16 @@ public class RewardService {
      * Use discount code
      */
     public BigDecimal useDiscountCode(String discountCode, Long userId) {
-        Reward reward = rewardRepository.findByDiscountCodeAndUserIdAndRewardStatus(
+        Reward reward = rewardRepository.findByCouponCodeAndUserIdAndStatus(
                 discountCode, userId, RewardStatus.ACTIVE)
                 .orElseThrow(() -> new RuntimeException("Invalid or expired discount code"));
 
-        if (reward.getExpiryDate() != null && reward.getExpiryDate().isBefore(LocalDateTime.now())) {
+        if (reward.getExpiresAt() != null && reward.getExpiresAt().isBefore(LocalDateTime.now())) {
             throw new RuntimeException("Discount code has expired");
         }
 
-        reward.setRewardStatus(RewardStatus.REDEEMED);
-        reward.setRedeemedAt(LocalDateTime.now());
+        reward.setStatus(RewardStatus.USED);
+        reward.setUsedAt(LocalDateTime.now());
         rewardRepository.save(reward);
 
         logger.info("User {} used discount code {} for ${} discount", userId, discountCode, reward.getDiscountAmount());
@@ -202,7 +204,7 @@ public class RewardService {
         List<Reward> expiredRewards = rewardRepository.findExpiredRewards(LocalDateTime.now());
         
         for (Reward reward : expiredRewards) {
-            reward.setRewardStatus(RewardStatus.EXPIRED);
+            reward.setStatus(RewardStatus.EXPIRED);
             rewardRepository.save(reward);
         }
 
@@ -224,30 +226,4 @@ public class RewardService {
                                   availablePoints, availableCredit, totalRewards);
     }
 
-    /**
-     * Reward statistics data class
-     */
-    public static class RewardStatistics {
-        private final BigDecimal totalPointsEarned;
-        private final BigDecimal totalPointsRedeemed;
-        private final BigDecimal availablePoints;
-        private final BigDecimal availableCredit;
-        private final long totalRewards;
-
-        public RewardStatistics(BigDecimal totalPointsEarned, BigDecimal totalPointsRedeemed,
-                              BigDecimal availablePoints, BigDecimal availableCredit, long totalRewards) {
-            this.totalPointsEarned = totalPointsEarned;
-            this.totalPointsRedeemed = totalPointsRedeemed;
-            this.availablePoints = availablePoints;
-            this.availableCredit = availableCredit;
-            this.totalRewards = totalRewards;
-        }
-
-        // Getters
-        public BigDecimal getTotalPointsEarned() { return totalPointsEarned; }
-        public BigDecimal getTotalPointsRedeemed() { return totalPointsRedeemed; }
-        public BigDecimal getAvailablePoints() { return availablePoints; }
-        public BigDecimal getAvailableCredit() { return availableCredit; }
-        public long getTotalRewards() { return totalRewards; }
-    }
 }

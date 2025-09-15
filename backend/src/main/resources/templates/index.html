@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Home - SpinGo Premium Bike Rental Service</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="display-4 fw-bold mb-4">Ride the City with Style</h1>
+                        <p class="lead mb-4">
+                            Discover our premium collection of bikes for rent. From sports bikes to comfortable cruisers, 
+                            find the perfect ride for your journey across the city.
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <a href="/bikes" th:href="@{/bikes}" class="btn btn-light btn-lg">
+                                <i class="fas fa-search"></i> Browse Bikes
+                            </a>
+                            <a href="/auth/register" th:href="@{/auth/register}" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-user-plus"></i> Sign Up Now
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <img src="https://via.placeholder.com/500x400/0066cc/ffffff?text=Premium+Bikes" 
+                             alt="Premium Bikes" class="img-fluid rounded shadow">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-3 mb-4">
+                        <div class="h2 text-primary fw-bold" th:text="${stats.totalBikes ?: '100+'}">100+</div>
+                        <p class="text-muted">Premium Bikes</p>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="h2 text-primary fw-bold" th:text="${stats.totalUsers ?: '1000+'}">1000+</div>
+                        <p class="text-muted">Happy Customers</p>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="h2 text-primary fw-bold">25+</div>
+                        <p class="text-muted">Locations</p>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="h2 text-primary fw-bold">24/7</div>
+                        <p class="text-muted">Support</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center mb-5">
+                        <h2 class="display-5 fw-bold">Why Choose SpinGo?</h2>
+                        <p class="lead text-muted">Experience the best bike rental service with our premium features and unmatched customer support.</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-shield-alt fa-2x"></i>
+                            </div>
+                            <h4>Fully Insured</h4>
+                            <p class="text-muted">All our bikes come with comprehensive insurance coverage for your peace of mind.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-map-marker-alt fa-2x"></i>
+                            </div>
+                            <h4>Real-time Tracking</h4>
+                            <p class="text-muted">Track your ride in real-time with our advanced GPS tracking system.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-clock fa-2x"></i>
+                            </div>
+                            <h4>Flexible Rentals</h4>
+                            <p class="text-muted">Choose from hourly, daily, monthly, or subscription-based rental plans.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="bg-info text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-tools fa-2x"></i>
+                            </div>
+                            <h4>Well Maintained</h4>
+                            <p class="text-muted">Regular maintenance ensures all bikes are in perfect condition for your ride.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-headset fa-2x"></i>
+                            </div>
+                            <h4>24/7 Support</h4>
+                            <p class="text-muted">Our customer support team is available round the clock to assist you.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <div class="bg-secondary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-mobile-alt fa-2x"></i>
+                            </div>
+                            <h4>Easy Booking</h4>
+                            <p class="text-muted">Book your bike in just a few clicks through our user-friendly platform.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Bikes Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center mb-5">
+                        <h2 class="display-5 fw-bold">Popular Bikes</h2>
+                        <p class="lead text-muted">Explore our most popular bikes loved by our customers.</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4" th:each="bike : ${popularBikes}">
+                        <div class="card bike-card h-100">
+                            <img th:src="@{'/uploads/' + ${bike.imagePaths != null ? bike.imagePaths.split(',')[0] : 'default-bike.jpg'}}" 
+                                 src="https://via.placeholder.com/300x200/007bff/ffffff?text=Bike+Image"
+                                 class="card-img-top" alt="Bike Image" style="height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title" th:text="${bike.year + ' ' + bike.make + ' ' + bike.model}">2023 Honda CBR</h5>
+                                    <span class="badge bg-success status-badge" th:text="${bike.status.displayName}">Available</span>
+                                </div>
+                                <p class="card-text text-muted" th:text="${bike.description}">High-performance sports bike perfect for city rides</p>
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <small class="text-muted">Hourly</small>
+                                        <div class="fw-bold" th:text="'$' + ${bike.basePriceHourly}">$25</div>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted">Daily</small>
+                                        <div class="fw-bold" th:text="'$' + ${bike.basePriceDaily}">$150</div>
+                                    </div>
+                                    <div class="col-4">
+                                        <small class="text-muted">Monthly</small>
+                                        <div class="fw-bold" th:text="'$' + ${bike.basePriceMonthly}">$3000</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-white border-0">
+                                <div class="d-grid">
+                                    <a th:href="@{'/bikes/' + ${bike.id}}" class="btn btn-primary">
+                                        <i class="fas fa-eye"></i> View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="/bikes" th:href="@{/bikes}" class="btn btn-outline-primary btn-lg">
+                        <i class="fas fa-motorcycle"></i> View All Bikes
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center mb-5">
+                        <h2 class="display-5 fw-bold">How It Works</h2>
+                        <p class="lead text-muted">Get started with SpinGo in just 4 simple steps.</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-3 text-center">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <span class="fw-bold">1</span>
+                        </div>
+                        <h5>Sign Up</h5>
+                        <p class="text-muted">Create your account and upload verification documents</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <span class="fw-bold">2</span>
+                        </div>
+                        <h5>Choose Bike</h5>
+                        <p class="text-muted">Browse and select from our premium collection of bikes</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <span class="fw-bold">3</span>
+                        </div>
+                        <h5>Book & Pay</h5>
+                        <p class="text-muted">Complete your booking with secure online payment</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                            <span class="fw-bold">4</span>
+                        </div>
+                        <h5>Ride & Enjoy</h5>
+                        <p class="text-muted">Pick up your bike and enjoy your ride with real-time tracking</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center mb-5">
+                        <h2 class="display-5 fw-bold">What Our Customers Say</h2>
+                        <p class="lead text-muted">Don't just take our word for it - hear from our satisfied customers.</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-warning mb-3">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="card-text">"Excellent service! The bike was in perfect condition and the booking process was super smooth. Highly recommended!"</p>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/50x50/007bff/ffffff?text=JS" class="rounded-circle me-3" alt="Customer">
+                                    <div>
+                                        <h6 class="mb-0">John Smith</h6>
+                                        <small class="text-muted">Verified Customer</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-warning mb-3">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="card-text">"Great variety of bikes and competitive pricing. The real-time tracking feature gave me peace of mind during my ride."</p>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/50x50/28a745/ffffff?text=SD" class="rounded-circle me-3" alt="Customer">
+                                    <div>
+                                        <h6 class="mb-0">Sarah Davis</h6>
+                                        <small class="text-muted">Verified Customer</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="text-warning mb-3">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="card-text">"Outstanding customer service and well-maintained bikes. The monthly subscription plan is perfect for daily commuting."</p>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://via.placeholder.com/50x50/dc3545/ffffff?text=MJ" class="rounded-circle me-3" alt="Customer">
+                                    <div>
+                                        <h6 class="mb-0">Mike Johnson</h6>
+                                        <small class="text-muted">Verified Customer</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-5 bg-primary text-white">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h2 class="display-6 fw-bold mb-3">Ready to Start Your Journey?</h2>
+                        <p class="lead mb-0">Join thousands of satisfied customers and experience the best bike rental service in the city.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="/auth/register" th:href="@{/auth/register}" class="btn btn-light btn-lg">
+                            <i class="fas fa-rocket"></i> Get Started Today
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>About Us - SpinGo</title>
+</head>
+<body>
+    <div th:fragment="content">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="display-4 fw-bold mb-4">About SpinGo</h1>
+                    <p class="lead mb-4">
+                        SpinGo is your premier destination for premium bike rental services. We're passionate about providing 
+                        safe, reliable, and affordable transportation solutions for everyone.
+                    </p>
+                    
+                    <h2 class="h3 mb-3">Our Mission</h2>
+                    <p class="mb-4">
+                        To revolutionize urban mobility by providing access to high-quality bikes through an innovative, 
+                        user-friendly platform that promotes sustainable transportation and healthy living.
+                    </p>
+                    
+                    <h2 class="h3 mb-3">Our Vision</h2>
+                    <p class="mb-4">
+                        To become the leading bike rental platform that connects people with their perfect ride, 
+                        making sustainable transportation accessible to everyone.
+                    </p>
+                    
+                    <h2 class="h3 mb-3">Why Choose SpinGo?</h2>
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Safety First</h5>
+                                    <p class="text-muted">All our bikes are regularly maintained and come with comprehensive insurance coverage.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-leaf"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Eco-Friendly</h5>
+                                    <p class="text-muted">Promote sustainable transportation and reduce your carbon footprint.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>24/7 Service</h5>
+                                    <p class="text-muted">Round-the-clock customer support and bike availability.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h5>Easy Booking</h5>
+                                    <p class="text-muted">Simple and intuitive booking process through our mobile-friendly platform.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="h3 mb-3">Our Team</h2>
+                    <p class="mb-4">
+                        We're a team of passionate individuals who believe in the power of sustainable transportation. 
+                        Our diverse team brings together expertise in technology, customer service, and urban planning 
+                        to create the best possible experience for our users.
+                    </p>
+                    
+                    <div class="text-center">
+                        <a href="/contact" th:href="@{/contact}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-envelope"></i> Get in Touch
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

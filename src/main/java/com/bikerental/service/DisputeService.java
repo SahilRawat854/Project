@@ -16,7 +16,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Optional;
 
 /**
@@ -83,7 +82,9 @@ public class DisputeService {
 
         dispute.setStatus(status);
         dispute.setResolutionText(resolutionText);
-        dispute.setResolvedBy(resolvedBy);
+        User resolvedByUser = userRepository.findById(resolvedBy)
+                .orElseThrow(() -> new RuntimeException("User not found: " + resolvedBy));
+        dispute.setResolvedBy(resolvedByUser);
         dispute.setResolvedAt(LocalDateTime.now());
 
         disputeRepository.save(dispute);

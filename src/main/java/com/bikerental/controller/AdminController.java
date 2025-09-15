@@ -100,9 +100,6 @@ public class AdminController {
     @GetMapping("/users/{userId}")
     public ResponseEntity<?> getUserDetails(@PathVariable Long userId) {
         try {
-            User user = userService.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found: " + userId));
-
             Map<String, Object> userDetails = adminService.getUserFullDetails(userId);
             return ResponseEntity.ok(userDetails);
 
@@ -121,7 +118,8 @@ public class AdminController {
                                       @Valid @RequestBody VerifyUserRequest request,
                                       @AuthenticationPrincipal UserPrincipal admin) {
         try {
-            userService.verifyUser(userId, request.isApproved(), request.getReason(), admin.getId());
+            VerificationStatus status = request.isApproved() ? VerificationStatus.VERIFIED : VerificationStatus.REJECTED;
+            userService.updateVerificationStatus(userId, status);
             
             String action = request.isApproved() ? "approved" : "rejected";
             return ResponseEntity.ok(Map.of("message", "User verification " + action + " successfully"));

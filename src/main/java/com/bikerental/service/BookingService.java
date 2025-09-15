@@ -340,7 +340,7 @@ public class BookingService {
     @Transactional
     public void autoCancelNoShowBookings() {
         LocalDateTime cutoffTime = LocalDateTime.now().minusMinutes(autoCancelNoShowMinutes);
-        List<Booking> noShowBookings = bookingRepository.findBookingsNeedingHandoff()
+        List<Booking> noShowBookings = bookingRepository.findBookingsNeedingHandoff(LocalDateTime.now())
                 .stream()
                 .filter(booking -> booking.getStartTime().isBefore(cutoffTime))
                 .toList();
@@ -404,7 +404,7 @@ public class BookingService {
         // Charge 1.5x the hourly rate for overtime
         BigDecimal hourlyRate = booking.getBike().getBasePriceHourly();
         BigDecimal overtimeRate = hourlyRate.multiply(new BigDecimal("1.5"));
-        BigDecimal overtimeHours = new BigDecimal(overtimeMinutes).divide(new BigDecimal("60"), 2, BigDecimal.ROUND_UP);
+        BigDecimal overtimeHours = new BigDecimal(overtimeMinutes).divide(new BigDecimal("60"), 2, java.math.RoundingMode.UP);
 
         return overtimeRate.multiply(overtimeHours);
     }

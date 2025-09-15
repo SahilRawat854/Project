@@ -42,9 +42,9 @@ public interface RewardRepository extends JpaRepository<Reward, Long> {
     Page<Reward> findByStatus(RewardStatus status, Pageable pageable);
 
     /**
-     * Find discount code by code and user
+     * Find discount code by coupon code and user
      */
-    Optional<Reward> findByDiscountCodeAndUserIdAndStatus(String discountCode, Long userId, RewardStatus status);
+    Optional<Reward> findByCouponCodeAndUserIdAndStatus(String couponCode, Long userId, RewardStatus status);
 
     /**
      * Find active discount codes for user
@@ -91,7 +91,7 @@ public interface RewardRepository extends JpaRepository<Reward, Long> {
     /**
      * Find rewards by booking ID
      */
-    List<Reward> findByBookingId(Long bookingId);
+    List<Reward> findByUsedInBookingId(Long bookingId);
 
     /**
      * Find rewards expiring soon
@@ -107,7 +107,7 @@ public interface RewardRepository extends JpaRepository<Reward, Long> {
     @Query("SELECT " +
            "COUNT(r) as totalRewards, " +
            "SUM(CASE WHEN r.status = 'ACTIVE' THEN 1 ELSE 0 END) as activeRewards, " +
-           "SUM(CASE WHEN r.status = 'REDEEMED' THEN 1 ELSE 0 END) as redeemedRewards, " +
+           "SUM(CASE WHEN r.status = 'USED' THEN 1 ELSE 0 END) as redeemedRewards, " +
            "SUM(r.points) as totalPointsIssued " +
            "FROM Reward r WHERE r.createdAt >= :startDate")
     Object[] getRewardStatistics(@Param("startDate") LocalDateTime startDate);
@@ -133,7 +133,7 @@ public interface RewardRepository extends JpaRepository<Reward, Long> {
      * Get reward usage by type
      */
     @Query("SELECT r.type, COUNT(r) as usageCount FROM Reward r " +
-           "WHERE r.status = 'REDEEMED' AND r.redeemedAt >= :startDate " +
+           "WHERE r.status = 'USED' AND r.usedAt >= :startDate " +
            "GROUP BY r.type ORDER BY usageCount DESC")
     List<Object[]> getRewardUsageByType(@Param("startDate") LocalDateTime startDate);
 }

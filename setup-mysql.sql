@@ -15,6 +15,7 @@ GRANT ALL PRIVILEGES ON bike_rental.* TO 'bikeuser'@'localhost';
 FLUSH PRIVILEGES;
 
 -- Show databases
+
 SHOW DATABASES;
 
 -- Use the database
